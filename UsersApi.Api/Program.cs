@@ -1,41 +1,47 @@
+using FluentValidation;
+using UsersApi.Api.Endpoints;
+using Microsoft.EntityFrameworkCore;
+using UsersApi.Api.Exceptions;
+using UsersApi.Api.Handlers;
+using UsersApi.Api.Mappers;
+using UsersApi.Application.Ports;
+using UsersApi.Application.UseCasesImpl;
+using UsersApi.Application.Users.Commands;
+using UsersApi.Domain.UseCases;
+using UsersApi.Infrastructure.Adapters.Out;
+using UsersApi.Infrastructure.Persistence;
+using UsersApi.Infrastructure.Repository;
+using UsersApi.Infrastructure.Repository.Impl;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContextFactory<AppDbContext>(options =>
+    options.UseSqlite(connectionString));
+
+builder.Services.AddScoped<IUserRepository, UserRepositoryImpl>();
+builder.Services.AddScoped<IUserPersistencePort, UserPersistenceAdapter>();
+builder.Services.AddScoped<IUserUseCase, CreateUserUseCaseImpl>();
+builder.Services.AddScoped<IPasswordHasherPort, PasswordHasherAdapter>();
+builder.Services.AddScoped<CreateUserHandler>();
+builder.Services.AddScoped<UserMapper>();
+builder.Services.AddScoped<IValidator<CreateUserCommand>, CreateUserCommandValidator>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-    {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
-    })
-    .WithName("GetWeatherForecast");
-
+app.UseExceptionHandler();
+app.MapUserEndpoints();
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

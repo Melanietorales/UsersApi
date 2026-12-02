@@ -11,8 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Ports\" />
-      <Folder Include="UseCasesImpl\" />
+      <PackageReference Include="FluentValidation" Version="12.2.0" />
     </ItemGroup>
 
 </Project>
