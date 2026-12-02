@@ -1,6 +1,7 @@
 using FluentValidation;
 using UsersApi.Api.Endpoints;
 using Microsoft.EntityFrameworkCore;
+using UsersApi.Api.Exceptions;
 using UsersApi.Api.Handlers;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.Ports;
@@ -29,6 +30,8 @@ builder.Services.AddScoped<IPasswordHasherPort, PasswordHasherAdapter>();
 builder.Services.AddScoped<CreateUserHandler>();
 builder.Services.AddScoped<UserMapper>();
 builder.Services.AddScoped<IValidator<CreateUserCommand>, CreateUserCommandValidator>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
@@ -39,5 +42,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseExceptionHandler();
 app.MapUserEndpoints();
 app.Run();
