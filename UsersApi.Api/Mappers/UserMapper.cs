@@ -51,4 +51,13 @@ public class UserMapper
             IsActive = request.IsActive
         };
     }
+    
+    public CreateUserBulkCommand ToBulkCommand(CreateUserBulkRequestDto request)
+    {
+        var commands = request.Users
+            .Select(ToCommand)
+            .ToList();
+
+        return new CreateUserBulkCommand(commands);
+    }
 }

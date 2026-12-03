@@ -45,5 +45,11 @@ public static class UserEndpoints
             }
         );
 
+        group.MapPost("/bulk", async (CreateUserBulkRequestDto request, CreateUserBulkHandler handler) =>
+        {
+            var users = await handler.CreateUserBulk(request);
+            return Results.Ok(users);
+        });
+
     }
 }
