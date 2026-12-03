@@ -2,7 +2,6 @@ using UsersApi.Api.DTOs.Requests.Users;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.UseCases;
 using UsersApi.Domain.Entities;
-using UsersApi.Domain.UseCases;
 
 namespace UsersApi.Api.Handlers;
 
