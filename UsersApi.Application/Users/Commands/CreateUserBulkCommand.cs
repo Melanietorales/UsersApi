@@ -1,3 +1,6 @@
 namespace UsersApi.Application.Users.Commands;
 
-public record CreateUserBulkCommand(IReadOnlyList<CreateUserCommand> Users);
+public class CreateUserBulkCommand
+{
+    public List<CreateUserCommand> Users { get; set; } = new();
+}

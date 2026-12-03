@@ -47,8 +47,8 @@ public static class UserEndpoints
 
         group.MapPost("/bulk", async (CreateUserBulkRequestDto request, CreateUserBulkHandler handler) =>
         {
-            var users = await handler.CreateUserBulk(request);
-            return Results.Ok(users);
+            var response = await handler.Handle(request);
+            return Results.Ok(response);
         });
 
     }

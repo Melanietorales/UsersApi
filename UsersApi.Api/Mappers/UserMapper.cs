@@ -16,14 +16,6 @@ public class UserMapper
             Password = request.Password
         };
     }
-    public User ToEntity(CreateUserCommand request)
-    {
-        return new User
-        {
-            Name = request.Name,
-            Email = request.Email
-        };
-    }
     
     public UsersResponseDto ToResponseDto(User user)
     {
@@ -54,10 +46,12 @@ public class UserMapper
     
     public CreateUserBulkCommand ToBulkCommand(CreateUserBulkRequestDto request)
     {
-        var commands = request.Users
-            .Select(ToCommand)
-            .ToList();
-
-        return new CreateUserBulkCommand(commands);
+        return new CreateUserBulkCommand
+        {
+            Users = request.Users
+                .Select(ToCommand)
+                .ToList()
+        };
     }
+    
 }
