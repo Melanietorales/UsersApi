@@ -7,4 +7,6 @@ public interface IUserRepository
     Task<int> SaveAsync (User user);
     
     Task<List<User>> GetUsers (bool? isActive);
+    
+    Task<User?> GetUserById (int userId);
 }
