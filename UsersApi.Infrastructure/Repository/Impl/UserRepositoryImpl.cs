@@ -35,4 +35,12 @@ public class UserRepositoryImpl : IUserRepository
         }
         return await query.ToListAsync();
     }
+
+    public async Task<User?> GetUserById(int id)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+        return await context.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == id);
+    }
 }

@@ -25,9 +25,9 @@ public class UserMapper
         };
     }
     
-    public UsersListResponseDto ToResponseDto(User user)
+    public UsersResponseDto ToResponseDto(User user)
     {
-        return new UsersListResponseDto
+        return new UsersResponseDto
         {
             Id = user.Id,
             Name = user.Name,
@@ -36,7 +36,7 @@ public class UserMapper
         };
     }
 
-    public List<UsersListResponseDto> ToResponseListDto(IEnumerable<User> users)
+    public List<UsersResponseDto> ToResponseListDto(IEnumerable<User> users)
     {
         return users.Select(ToResponseDto).ToList();
     }

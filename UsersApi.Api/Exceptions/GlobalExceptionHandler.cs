@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using UsersApi.Application.Exceptions;
 
 namespace UsersApi.Api.Exceptions;
 public sealed class GlobalExceptionHandler(
@@ -17,6 +18,7 @@ public sealed class GlobalExceptionHandler(
         var (statusCode, title) = exception switch
         {
             ValidationException => (400, "Error de validacion."),
+            UserNotFoundException => (404, "Usuario no encontrado."),
             _ => (500, "Error interno del servidor.")
         };
 

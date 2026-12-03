@@ -16,7 +16,7 @@ public class GetUsersHandler
         _mapper = mapper;
     }
 
-    public async Task<List<UsersListResponseDto>> HandleAsync(bool? isActive)
+    public async Task<List<UsersResponseDto>> HandleAsync(bool? isActive)
     {
         var query = new GetUsersQuery(isActive);
         var users = await _useCase.GetUsers(query);
