@@ -1,4 +1,5 @@
 using UsersApi.Api.DTOs.Requests.Users;
+using UsersApi.Api.DTOs.Response;
 using UsersApi.Application.Users.Commands;
 using UsersApi.Domain.Entities;
 
@@ -22,5 +23,21 @@ public class UserMapper
             Name = request.Name,
             Email = request.Email
         };
+    }
+    
+    public UsersListResponseDto ToResponseDto(User user)
+    {
+        return new UsersListResponseDto
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email,
+            IsActive = user.IsActive
+        };
+    }
+
+    public List<UsersListResponseDto> ToResponseListDto(IEnumerable<User> users)
+    {
+        return users.Select(ToResponseDto).ToList();
     }
 }

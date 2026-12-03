@@ -4,12 +4,12 @@ using UsersApi.Domain.UseCases;
 
 namespace UsersApi.Application.UseCasesImpl;
 
-public class CreateUserUseCaseImpl : IUserUseCase
+public class CreateCreateUserUseCaseImpl : ICreateUserUseCase
 {
     private readonly IUserPersistencePort _userPersistencePort;
     private readonly IPasswordHasherPort _passwordHasher;
 
-    public CreateUserUseCaseImpl(IUserPersistencePort userPersistencePort, IPasswordHasherPort passwordHasher)
+    public CreateCreateUserUseCaseImpl(IUserPersistencePort userPersistencePort, IPasswordHasherPort passwordHasher)
     {
         _userPersistencePort = userPersistencePort;
         _passwordHasher = passwordHasher;

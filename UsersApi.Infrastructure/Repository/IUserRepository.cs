@@ -5,4 +5,6 @@ namespace UsersApi.Infrastructure.Repository;
 public interface IUserRepository
 {
     Task<int> SaveAsync (User user);
+    
+    Task<List<User>> GetUsers (bool? isActive);
 }

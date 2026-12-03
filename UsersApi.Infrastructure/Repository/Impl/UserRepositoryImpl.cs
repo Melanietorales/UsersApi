@@ -23,4 +23,16 @@ public class UserRepositoryImpl : IUserRepository
 
         return user.Id;
     }
+
+    public async Task<List<User>> GetUsers(bool? isActive)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+        var query = context.Users.AsNoTracking();
+
+        if (isActive.HasValue)
+        {
+            query = query.Where(user => user.IsActive == isActive.Value);
+        }
+        return await query.ToListAsync();
+    }
 }
