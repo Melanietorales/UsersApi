@@ -16,14 +16,6 @@ public class UserMapper
             Password = request.Password
         };
     }
-    public User ToEntity(CreateUserCommand request)
-    {
-        return new User
-        {
-            Name = request.Name,
-            Email = request.Email
-        };
-    }
     
     public UsersResponseDto ToResponseDto(User user)
     {
@@ -51,4 +43,15 @@ public class UserMapper
             IsActive = request.IsActive
         };
     }
+    
+    public CreateUserBulkCommand ToBulkCommand(CreateUserBulkRequestDto request)
+    {
+        return new CreateUserBulkCommand
+        {
+            Users = request.Users
+                .Select(ToCommand)
+                .ToList()
+        };
+    }
+    
 }

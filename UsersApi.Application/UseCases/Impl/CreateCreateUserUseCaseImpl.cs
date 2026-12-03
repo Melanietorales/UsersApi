@@ -1,4 +1,7 @@
+using FluentValidation;
 using UsersApi.Application.Ports;
+using UsersApi.Application.Services;
+using UsersApi.Application.Users.Commands;
 using UsersApi.Domain.Entities;
 using UsersApi.Domain.UseCases;
 
@@ -6,19 +9,19 @@ namespace UsersApi.Application.UseCasesImpl;
 
 public class CreateCreateUserUseCaseImpl : ICreateUserUseCase
 {
-    private readonly IUserPersistencePort _userPersistencePort;
-    private readonly IPasswordHasherPort _passwordHasher;
+    private readonly UserCreator _userCreator;
+    private readonly IValidator<CreateUserCommand> _validator;
 
-    public CreateCreateUserUseCaseImpl(IUserPersistencePort userPersistencePort, IPasswordHasherPort passwordHasher)
+    public CreateCreateUserUseCaseImpl(UserCreator userCreator,  IValidator<CreateUserCommand> validator)
     {
-        _userPersistencePort = userPersistencePort;
-        _passwordHasher = passwordHasher;
+        _userCreator = userCreator;
+        _validator = validator;
     }
 
-    public async Task<int> CreateUserAsync(User user, string password)
+    public async Task<int> CreateUserAsync(CreateUserCommand command)
     {
-        user.PasswordHash = _passwordHasher.HashPassword(password);
-        return await _userPersistencePort.SaveAsync(user);
+        await _validator.ValidateAndThrowAsync(command);
+        return await _userCreator.CreateAsync(command);
     }
     
 }

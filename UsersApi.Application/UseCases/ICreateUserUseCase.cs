@@ -1,8 +1,8 @@
-using UsersApi.Domain.Entities;
+using UsersApi.Application.Users.Commands;
 
 namespace UsersApi.Domain.UseCases;
 
 public interface ICreateUserUseCase
 {
-    Task<int> CreateUserAsync( User user, string password);
+    Task<int> CreateUserAsync( CreateUserCommand command);
 }
