@@ -1,5 +1,6 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using UsersApi.Api.Filters;
 using UsersApi.Api.Handlers;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.Ports;
@@ -28,6 +29,8 @@ public static class DependencyInjection
         
         services.AddDbContextFactory<AppDbContext>(options =>
             options.UseSqlite(connectionString));
+        
+        services.AddScoped<ApikeyFilter>();
 
         services.AddScoped<IUserRepository, UserRepositoryImpl>();
         services.AddScoped<IUserPersistencePort, UserPersistenceAdapter>();
