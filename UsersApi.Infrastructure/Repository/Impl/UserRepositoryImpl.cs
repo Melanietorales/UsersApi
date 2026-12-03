@@ -56,4 +56,11 @@ public class UserRepositoryImpl : IUserRepository
         await context.SaveChangesAsync();
         return user;
     }
+    
+    public async Task DeleteUserById(int id)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+        context.Users.Remove(new User { Id = id });
+        await context.SaveChangesAsync();
+    }
 }

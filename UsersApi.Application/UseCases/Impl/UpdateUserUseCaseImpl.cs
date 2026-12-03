@@ -9,17 +9,17 @@ namespace UsersApi.Application.UseCases.Impl;
 public class UpdateUserUseCaseImpl : IUpdateUserUseCase
 {
     private readonly IUpdateUserPort _updateUserPort;
-    private readonly IGetUserByIdPort _byIdPort;
+    private readonly IGetUserByIdPort _getUserByIdPort;
     
     public UpdateUserUseCaseImpl (IUpdateUserPort updateUserPort, IGetUserByIdPort byIdPort)
     {
         _updateUserPort = updateUserPort;
-        _byIdPort = byIdPort;
+        _getUserByIdPort = byIdPort;
     }
 
     public async Task<User> UpdateUser(UpdateUserCommand command)
     {
-        var existingUser = await _byIdPort.GetUserById(command.Id);
+        var existingUser = await _getUserByIdPort.GetUserById(command.Id);
         if (existingUser is null)
         {
             throw new UserNotFoundException($"No se encontró el usuario con ID {command.Id}.");

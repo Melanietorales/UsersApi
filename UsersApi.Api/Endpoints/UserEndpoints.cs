@@ -38,5 +38,12 @@ public static class UserEndpoints
             return Results.Ok(user);
         });
 
+        group.MapDelete("/{id:int}", async (int id, DeleteUserHandler handler) =>
+            {
+                await handler.HandleAsync(id);
+                return Results.NoContent();
+            }
+        );
+
     }
 }
