@@ -1,6 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 using UsersApi.Api.Endpoints;
 using UsersApi.Api.Exceptions;
 using UsersApi.Api.Config;
+using UsersApi.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,12 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+}
 
 
 if (app.Environment.IsDevelopment())
