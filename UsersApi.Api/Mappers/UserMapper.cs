@@ -40,4 +40,15 @@ public class UserMapper
     {
         return users.Select(ToResponseDto).ToList();
     }
+    
+    public UpdateUserCommand ToUpdateUserCommand(int id, UpdateUserRequestDto request)
+    {
+        return new UpdateUserCommand
+        {
+            Id = id,
+            Name = request.Name,
+            Email = request.Email, 
+            IsActive = request.IsActive
+        };
+    }
 }

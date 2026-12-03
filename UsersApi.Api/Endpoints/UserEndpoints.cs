@@ -27,5 +27,16 @@ public static class UserEndpoints
             var user = await handler.HandleAsync(id);
             return Results.Ok(user);
         });
+
+        group.MapPut("/{id:int}", async (
+            int id,
+            UpdateUserRequestDto request,
+            UpdateUserHandler handler
+        ) =>
+        {
+            var user = await handler.HandleAsync(id, request);
+            return Results.Ok(user);
+        });
+
     }
 }

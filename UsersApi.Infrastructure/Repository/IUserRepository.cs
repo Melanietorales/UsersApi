@@ -9,4 +9,6 @@ public interface IUserRepository
     Task<List<User>> GetUsers (bool? isActive);
     
     Task<User?> GetUserById (int userId);
+    
+    Task<User> UpdateUser (User user);
 }

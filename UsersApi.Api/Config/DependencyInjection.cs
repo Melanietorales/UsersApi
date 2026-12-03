@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using UsersApi.Api.Handlers;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.Ports;
+using UsersApi.Application.UseCases.Impl;
 using UsersApi.Application.UseCasesImpl;
 using UsersApi.Application.Users.Commands;
 using UsersApi.Application.Users.Queries;
@@ -31,17 +32,21 @@ public static class DependencyInjection
         services.AddScoped<IUserListPort, UserListAdapter>();
         services.AddScoped<IPasswordHasherPort, PasswordHasherAdapter>();
         services.AddScoped<IGetUserByIdPort, GetUserByIdAdapter>();
+        services.AddScoped<IUpdateUserPort, UpdateUserAdapter>();
 
         services.AddScoped<ICreateUserUseCase, CreateCreateUserUseCaseImpl>();
         services.AddScoped<IListUserUseCase, ListUserUseCaseImpl>();
         services.AddScoped<IGetUserByIdUseCase, GetUserByIdUseCaseImpl>();
+        services.AddScoped<IUpdateUserUseCase, UpdateUserUseCaseImpl>();
 
         services.AddScoped<CreateUserHandler>();
         services.AddScoped<GetUsersHandler>();
         services.AddScoped<GetUserByIdHandler>();
+        services.AddScoped<UpdateUserHandler>();
         services.AddScoped<UserMapper>();
         services.AddScoped<IValidator<CreateUserCommand>, CreateUserCommandValidator>();
         services.AddScoped<IValidator<GetUserByIdQuery>, GetUserByIdQueryValidator>();
+        services.AddScoped<IValidator<UpdateUserCommand>, UpdateUserCommandValidator>();
 
         return services;
     }

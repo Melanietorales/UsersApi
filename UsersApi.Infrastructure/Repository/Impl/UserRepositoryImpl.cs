@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using UsersApi.Domain.Entities;
 using UsersApi.Infrastructure.Persistence;
 
@@ -7,10 +8,13 @@ namespace UsersApi.Infrastructure.Repository.Impl;
 public class UserRepositoryImpl : IUserRepository
 {
     private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
+    private readonly ILogger<UserRepositoryImpl> _logger;
 
-    public UserRepositoryImpl(IDbContextFactory<AppDbContext> dbContextFactory)
+    public UserRepositoryImpl(IDbContextFactory<AppDbContext> dbContextFactory, ILogger<UserRepositoryImpl> logger)
     {
         _dbContextFactory = dbContextFactory;
+        _logger = logger;
+        
     }
     
     public async Task<int> SaveAsync(User user)
@@ -42,5 +46,14 @@ public class UserRepositoryImpl : IUserRepository
         return await context.Users
             .AsNoTracking()
             .FirstOrDefaultAsync(u => u.Id == id);
+    }
+
+    public async Task<User> UpdateUser(User user)
+    {
+        _logger.LogDebug($"Updating user with id {user.Id}");
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+        context.Users.Update(user);
+        await context.SaveChangesAsync();
+        return user;
     }
 }
