@@ -8,16 +8,16 @@ namespace UsersApi.Api.Handlers;
 
 public class CreateUserHandler
 {
-    private readonly IUserUseCase _userUseCase;
+    private readonly ICreateUserUseCase _createUserUseCase;
     private readonly UserMapper _userMapper;
     private readonly IValidator<CreateUserCommand> _validator;
 
     public CreateUserHandler(
-        IUserUseCase userUseCase,
+        ICreateUserUseCase createUserUseCase,
         UserMapper userMapper,
         IValidator<CreateUserCommand> validator)
     {
-        _userUseCase = userUseCase;
+        _createUserUseCase = createUserUseCase;
         _userMapper = userMapper;
         _validator = validator;
     }
@@ -30,7 +30,7 @@ public class CreateUserHandler
 
         var user = _userMapper.ToEntity(command);
 
-        return await _userUseCase.CreateUserAsync(user, command.Password);
+        return await _createUserUseCase.CreateUserAsync(user, command.Password);
     }
     
 }

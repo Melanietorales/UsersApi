@@ -12,5 +12,11 @@ public static class UserEndpoints
             var userId = await handler.HandleAsync(request);
             return Results.Created($"/users/{userId}", userId);
         });
+
+        app.MapGet("/users", async (bool? isActive, GetUsersHandler handler) =>
+        {
+            var users = await handler.HandleAsync(isActive);
+            return users;
+        });
     }
 }
