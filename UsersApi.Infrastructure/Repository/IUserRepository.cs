@@ -11,4 +11,6 @@ public interface IUserRepository
     Task<User?> GetUserById (int userId);
     
     Task<User> UpdateUser (User user);
+
+    Task DeleteUserById(int id);
 }

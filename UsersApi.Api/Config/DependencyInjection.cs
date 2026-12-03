@@ -33,16 +33,19 @@ public static class DependencyInjection
         services.AddScoped<IPasswordHasherPort, PasswordHasherAdapter>();
         services.AddScoped<IGetUserByIdPort, GetUserByIdAdapter>();
         services.AddScoped<IUpdateUserPort, UpdateUserAdapter>();
+        services.AddScoped<IDeleteUserPort, DeleteUserAdapter>();
 
         services.AddScoped<ICreateUserUseCase, CreateCreateUserUseCaseImpl>();
         services.AddScoped<IListUserUseCase, ListUserUseCaseImpl>();
         services.AddScoped<IGetUserByIdUseCase, GetUserByIdUseCaseImpl>();
         services.AddScoped<IUpdateUserUseCase, UpdateUserUseCaseImpl>();
+        services.AddScoped<IDeleteUserUseCase, DeleteUserUseCaseImpl>();
 
         services.AddScoped<CreateUserHandler>();
         services.AddScoped<GetUsersHandler>();
         services.AddScoped<GetUserByIdHandler>();
         services.AddScoped<UpdateUserHandler>();
+        services.AddScoped<DeleteUserHandler>();
         services.AddScoped<UserMapper>();
         services.AddScoped<IValidator<CreateUserCommand>, CreateUserCommandValidator>();
         services.AddScoped<IValidator<GetUserByIdQuery>, GetUserByIdQueryValidator>();
