@@ -1,22 +1,33 @@
+using Microsoft.EntityFrameworkCore;
 using UsersApi.Api.Endpoints;
 using UsersApi.Api.Exceptions;
 using UsersApi.Api.Config;
+using UsersApi.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApiConfiguration();
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+}
+
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "UsersApi v1");
+    });
 }
 
 app.UseHttpsRedirection();

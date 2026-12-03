@@ -1,0 +1,17 @@
+services:
+  usersapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: usersapi
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ApiKey: ${API_KEY:-temp123}
+      ConnectionStrings__DefaultConnection: "Data Source=/app/data/usersapi.db"
+    volumes:
+      - usersapi-data:/app/data
+
+volumes:
+  usersapi-data:
