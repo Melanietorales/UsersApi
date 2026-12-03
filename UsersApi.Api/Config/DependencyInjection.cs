@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using UsersApi.Api.Handlers;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.Ports;
+using UsersApi.Application.Services;
 using UsersApi.Application.UseCases;
 using UsersApi.Application.UseCases.Impl;
 using UsersApi.Application.UseCasesImpl;
@@ -42,6 +43,7 @@ public static class DependencyInjection
         services.AddScoped<IUpdateUserUseCase, UpdateUserUseCaseImpl>();
         services.AddScoped<IDeleteUserUseCase, DeleteUserUseCaseImpl>();
         services.AddScoped<ICreateUserBulkUseCase, CreateUserBulkUseCaseImpl>();
+        services.AddScoped<UserCreator>();
 
         services.AddScoped<CreateUserHandler>();
         services.AddScoped<GetUsersHandler>();
