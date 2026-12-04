@@ -1,4 +1,6 @@
+using UsersApi.Api.DTOs.Requests.Currencies;
 using UsersApi.Api.DTOs.Response;
+using UsersApi.Application.Currencies.Commands;
 using UsersApi.Domain.Entities;
 
 namespace UsersApi.Api.Mappers;
@@ -14,5 +16,16 @@ public class CurrencyMapper
             Name = currency.Name,
             RateToBase = currency.RateToBase
         }).ToList();
+    }
+    
+    public CreateCurrencyCommand CreateCurrencyToCommand(
+        CreateCurrencyRequestDto request)
+    {
+        return new CreateCurrencyCommand
+        {
+            Code = request.Code,
+            Name = request.Name,
+            RateToBase = request.RateToBase
+        };
     }
 }

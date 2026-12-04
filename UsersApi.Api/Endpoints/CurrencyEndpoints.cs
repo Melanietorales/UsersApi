@@ -1,3 +1,4 @@
+using UsersApi.Api.DTOs.Requests.Currencies;
 using UsersApi.Api.Filters;
 using UsersApi.Api.Handlers.Currencies;
 
@@ -21,6 +22,22 @@ public static class CurrencyEndpoints
             .WithSummary("Listar monedas")
             .WithDescription("Obtiene todas las monedas disponibles.")
             .Produces(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status401Unauthorized);
+        
+        group.MapPost("/", async (
+                CreateCurrencyRequestDto requestDto,
+                CreateCurrencyHandler handler) =>
+            {
+                await handler.HandleAsync(requestDto);
+
+                return Results.Created();
+            })
+            .WithName("CreateCurrency")
+            .WithSummary("Crear moneda")
+            .WithDescription("Registra una nueva moneda.")
+            .Produces(StatusCodes.Status201Created)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status409Conflict)
             .Produces(StatusCodes.Status401Unauthorized);
     }
 }

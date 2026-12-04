@@ -8,6 +8,7 @@ using UsersApi.Api.Handlers.Users;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.Addresses.Commands;
 using UsersApi.Application.Addresses.Queries;
+using UsersApi.Application.Currencies.Commands;
 using UsersApi.Application.Ports;
 using UsersApi.Application.Services;
 using UsersApi.Application.UseCases.Addresses;
@@ -120,12 +121,18 @@ public static class DependencyInjection
         services.AddScoped<ICurrencyRepository, CurrencyRepositoryImpl>();
 
         services.AddScoped<IGetCurrenciesPort, GetCurrenciesAdapter>();
-
+        services.AddScoped<ICreateCurrencyPort, CreateCurrencyAdapter>();
+        services.AddScoped<ICurrencyExistsPort, CurrencyExistsAdapter>();
+        
         services.AddScoped<IGetCurrenciesUseCase, GetCurrenciesUseCaseImpl>();
-
+        services.AddScoped<ICreateCurrencyUseCase, CreateCurrencyUseCaseImpl>();
+        
         services.AddScoped<GetCurrenciesHandler>();
-
+        services.AddScoped<CreateCurrencyHandler>();
+        
         services.AddScoped<CurrencyMapper>();
+        
+        services.AddScoped<IValidator<CreateCurrencyCommand>, CreateCurrencyCommandValidation>();
 
         return services;
     }

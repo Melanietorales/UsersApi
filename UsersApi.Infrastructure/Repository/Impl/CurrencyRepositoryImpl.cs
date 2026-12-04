@@ -21,4 +21,20 @@ public class CurrencyRepositoryImpl : ICurrencyRepository
             .AsNoTracking()
             .ToListAsync();
     }
+    
+    public async Task<bool> CurrencyExists(string code)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+
+        return await context.Currencies
+            .AnyAsync(c => c.Code == code);
+    }
+    
+    public async Task CreateCurrency(Currency currency)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+
+        await context.Currencies.AddAsync(currency);
+        await context.SaveChangesAsync();
+    }
 }
