@@ -2,6 +2,7 @@ using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using UsersApi.Api.Filters;
 using UsersApi.Api.Handlers.Address;
+using UsersApi.Api.Handlers.Currencies;
 using UsersApi.Api.Handlers.User;
 using UsersApi.Api.Handlers.Users;
 using UsersApi.Api.Mappers;
@@ -11,6 +12,8 @@ using UsersApi.Application.Ports;
 using UsersApi.Application.Services;
 using UsersApi.Application.UseCases.Addresses;
 using UsersApi.Application.UseCases.Addresses.Impl;
+using UsersApi.Application.UseCases.Currencies;
+using UsersApi.Application.UseCases.Currencies.Impl;
 using UsersApi.Application.UseCases.Impl;
 using UsersApi.Application.UseCases.Users;
 using UsersApi.Application.UseCases.Users.Impl;
@@ -107,6 +110,22 @@ public static class DependencyInjection
         services.AddScoped<IValidator<UpdateAddressCommand>, UpdateAddressCommandValidation>();
         
         services.AddScoped<AddressMapper>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddCurrenciesModule(
+        this IServiceCollection services)
+    {
+        services.AddScoped<ICurrencyRepository, CurrencyRepositoryImpl>();
+
+        services.AddScoped<IGetCurrenciesPort, GetCurrenciesAdapter>();
+
+        services.AddScoped<IGetCurrenciesUseCase, GetCurrenciesUseCaseImpl>();
+
+        services.AddScoped<GetCurrenciesHandler>();
+
+        services.AddScoped<CurrencyMapper>();
 
         return services;
     }

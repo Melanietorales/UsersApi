@@ -12,6 +12,7 @@ builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddUsersModule();
 builder.Services.AddAddressesModule();
 builder.Services.AddApiKeyAuthentication();
+builder.Services.AddCurrenciesModule();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
@@ -37,4 +38,5 @@ app.UseHttpsRedirection();
 app.UseExceptionHandler();
 app.MapUserEndpoints();
 app.MapAddressEndpoints();
+app.MapCurrencyEndpoints();
 app.Run();
