@@ -1,0 +1,29 @@
+
+{
+  "users": [
+    {
+      "name": "Ana Gomez",
+      "email": "ana.gomez.test@example.com",
+      "password": "AnaTest123!",
+      "isActive": true
+    },
+    {
+      "name": "Carlos Benitez",
+      "email": "carlos.benitez.test@example.com",
+      "password": "CarlosTest123!",
+      "isActive": true
+    },
+    {
+      "name": "Maria Lopez",
+      "email": "maria.lopez.test@example.com",
+      "password": "MariaTest123!",
+      "isActive": false
+    },
+    {
+      "name": "Melanie Torales",
+      "email": "melanie.torales.test@example.com",
+      "password": "Mel123!",
+      "isActive": true
+    }
+  ]
+}

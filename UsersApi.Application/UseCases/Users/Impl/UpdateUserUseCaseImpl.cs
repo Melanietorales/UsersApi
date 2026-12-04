@@ -29,9 +29,9 @@ public class UpdateUserUseCaseImpl : IUpdateUserUseCase
         }
         var updateUser = new User
         {
-            Id = existingUser.Id,
-            Name = existingUser.Name,
-            Email = existingUser.Email,
+            Id = command.Id,
+            Name = command.Name,
+            Email = command.Email,
         };
 
         return await _updateUserPort.UpdateUser(updateUser);

@@ -89,7 +89,7 @@ public class CreateUserBulkUseCaseImpl : ICreateUserBulkUseCase
             failures.Add(new BulkCreateUserFailure
             {
                 Email = user.Email,
-                Reason = e.Message
+                Reason = e.InnerException?.Message ?? e.Message
             });
         }
     }
