@@ -8,7 +8,9 @@ public interface IAddressRepository
     
     Task<List<Address>> GetUserAddresses(int userId);
 
-    Task<Address> GetAddressById(int addressId);
+    Task<Address?> GetAddressById(int addressId);
 
     Task UpdateAddress(Address address);
+    
+    Task DeleteAddress(Address address);
 }
