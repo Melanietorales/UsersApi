@@ -2,9 +2,8 @@ using UsersApi.Application.Exceptions;
 using UsersApi.Application.Ports;
 using UsersApi.Application.Users.Commands;
 using UsersApi.Domain.Entities;
-using UsersApi.Domain.UseCases;
 
-namespace UsersApi.Application.UseCases.Impl;
+namespace UsersApi.Application.UseCases.Users.Impl;
 
 public class UpdateUserUseCaseImpl : IUpdateUserUseCase
 {

@@ -1,7 +1,6 @@
 using FluentValidation;
-using UsersApi.Api.Mappers;
+using UsersApi.Application.UseCases.Users;
 using UsersApi.Application.Users.Queries;
-using UsersApi.Domain.UseCases;
 
 namespace UsersApi.Api.Handlers;
 

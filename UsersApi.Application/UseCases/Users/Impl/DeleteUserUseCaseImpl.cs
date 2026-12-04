@@ -1,8 +1,7 @@
 using UsersApi.Application.Exceptions;
 using UsersApi.Application.Ports;
-using UsersApi.Domain.UseCases;
 
-namespace UsersApi.Application.UseCases.Impl;
+namespace UsersApi.Application.UseCases.Users.Impl;
 
 public class DeleteUserUseCaseImpl : IDeleteUserUseCase
 {

@@ -8,7 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 builder.Services.AddOpenApiConfiguration();
-builder.Services.AddUsersModule(builder.Configuration);
+builder.Services.AddPersistence(builder.Configuration);
+builder.Services.AddUsersModule();
+builder.Services.AddAddressesModule();
+builder.Services.AddApiKeyAuthentication();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
@@ -33,4 +36,5 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseExceptionHandler();
 app.MapUserEndpoints();
+app.MapAddressEndpoints();
 app.Run();

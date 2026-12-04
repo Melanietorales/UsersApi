@@ -1,6 +1,7 @@
 using UsersApi.Api.DTOs.Requests.Users;
 using UsersApi.Api.Filters;
 using UsersApi.Api.Handlers;
+using UsersApi.Api.Handlers.User;
 
 namespace UsersApi.Api.Endpoints;
 
