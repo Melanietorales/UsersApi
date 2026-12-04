@@ -88,16 +88,20 @@ public static class DependencyInjection
         
         services.AddScoped<CreateUserAddressHandler>();
         services.AddScoped<GetUserAddressHandler>();
+        services.AddScoped<UpdateAddressHandler>();
 
         services.AddScoped<ICreateUserAddressUseCase, CreateUserAddressUseCaseImpl>();
         services.AddScoped<IGetUserAddressUseCase, GetUserAddressUseCaseImpl>();
+        services.AddScoped<IUpdateUserAddressUseCase, UpdateUserAddressUseCaseImpl>();
 
         services.AddScoped<ICreateUserAddressPort, CreateUserAddressAdapter>();
         services.AddScoped<IGetUserAddressPort, GetUserAddressAdapter>();
+        services.AddScoped<IUpdateAddressPort, UpdateUserAddressAdapter>();
         
         services.AddScoped<IAddressRepository, AddressRepositoryImpl>();
         
         services.AddScoped<IValidator<CreateUserAddressCommand>, CreateUserAddressCommandValidation>();
+        services.AddScoped<IValidator<UpdateAddressCommand>, UpdateAddressCommandValidation>();
         
         services.AddScoped<AddressMapper>();
 

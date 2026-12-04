@@ -36,4 +36,19 @@ public class AddressRepositoryImpl : IAddressRepository
             .Where(a => a.UserId == userId)
             .ToListAsync();
     }
+
+    public async Task<Address?> GetAddressById(int addressId)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+
+        return await context.Addresses
+            .FirstOrDefaultAsync(a => a.Id == addressId);
+    }
+
+    public async Task UpdateAddress(Address address)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+        context.Addresses.Update(address);
+        await context.SaveChangesAsync();
+    }
 }

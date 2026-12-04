@@ -17,4 +17,9 @@ public class GetUserAddressAdapter : IGetUserAddressPort
     {
         return await _addressRepository.GetUserAddresses(userId);
     }
+
+    public async Task<Address> GetAddressById(int addressId)
+    {
+        return await _addressRepository.GetAddressById(addressId);
+    }
 }
