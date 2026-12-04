@@ -1,15 +1,14 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using UsersApi.Api.Filters;
-using UsersApi.Api.Handlers;
 using UsersApi.Api.Handlers.Address;
 using UsersApi.Api.Handlers.User;
+using UsersApi.Api.Handlers.Users;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.Addresses.Commands;
 using UsersApi.Application.Addresses.Queries;
 using UsersApi.Application.Ports;
 using UsersApi.Application.Services;
-using UsersApi.Application.UseCases;
 using UsersApi.Application.UseCases.Addresses;
 using UsersApi.Application.UseCases.Addresses.Impl;
 using UsersApi.Application.UseCases.Impl;
@@ -59,7 +58,7 @@ public static class DependencyInjection
         services.AddScoped<IUpdateUserPort, UpdateUserAdapter>();
         services.AddScoped<IDeleteUserPort, DeleteUserAdapter>();
 
-        services.AddScoped<ICreateUserUseCase, CreateCreateUserUseCaseImpl>();
+        services.AddScoped<ICreateUserUseCase, CreateUserUseCaseImpl>();
         services.AddScoped<IListUserUseCase, ListUserUseCaseImpl>();
         services.AddScoped<IGetUserByIdUseCase, GetUserByIdUseCaseImpl>();
         services.AddScoped<IUpdateUserUseCase, UpdateUserUseCaseImpl>();

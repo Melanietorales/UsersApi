@@ -14,21 +14,4 @@ public class User
 
     public ICollection<Address> Addresses { get; set; } = new List<Address>();
     
-    public void ApplyUpdate(string? name, string? email, bool? isActive)
-    {
-        if (name is not null)
-        {
-            Name = name.Trim();
-        }
-
-        if (email is not null)
-        {
-            Email = email.Trim();
-        }
-
-        if (isActive.HasValue)
-        {
-            IsActive = isActive.Value;
-        }
-    }
 }

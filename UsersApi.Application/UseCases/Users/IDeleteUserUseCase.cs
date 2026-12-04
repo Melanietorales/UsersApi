@@ -1,6 +1,8 @@
+using UsersApi.Application.Users.Queries;
+
 namespace  UsersApi.Application.UseCases.Users;
 
 public interface IDeleteUserUseCase
 {
-    Task DeleteUserById(int id);
+    Task DeleteUserById(GetUserByIdQuery query);
 }

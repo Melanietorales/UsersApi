@@ -11,13 +11,11 @@ public class UpdateUserHandler
 {
     private readonly IUpdateUserUseCase _useCase;
     private readonly UserMapper _mapper;
-    private readonly IValidator<UpdateUserCommand> _validator;
 
-    public UpdateUserHandler(IUpdateUserUseCase useCase, UserMapper mapper,  IValidator<UpdateUserCommand> validator)
+    public UpdateUserHandler(IUpdateUserUseCase useCase, UserMapper mapper)
     {
         _useCase = useCase;
         _mapper = mapper;
-        _validator = validator;
     }
 
     public async Task<UsersResponseDto> HandleAsync(
@@ -26,9 +24,7 @@ public class UpdateUserHandler
     {
         
         var command = _mapper.ToUpdateUserCommand(id, request);
-
-        await _validator.ValidateAndThrowAsync(command);
-
+        
         var updatedUser = await _useCase.UpdateUser(command);
 
         return _mapper.ToResponseDto(updatedUser);
