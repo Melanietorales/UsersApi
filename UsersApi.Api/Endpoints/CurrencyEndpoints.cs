@@ -1,4 +1,5 @@
 using UsersApi.Api.DTOs.Requests.Currencies;
+using UsersApi.Api.DTOs.Response;
 using UsersApi.Api.Filters;
 using UsersApi.Api.Handlers.Currencies;
 
@@ -39,5 +40,21 @@ public static class CurrencyEndpoints
             .Produces(StatusCodes.Status400BadRequest)
             .Produces(StatusCodes.Status409Conflict)
             .Produces(StatusCodes.Status401Unauthorized);
+        
+        group.MapPost("/convert", async (
+                ConvertCurrencyRequestDto requestDto,
+                ConvertCurrencyHandler handler) =>
+            {
+                var result = await handler.HandleAsync(requestDto);
+                return Results.Ok(result);
+            })
+            .WithName("ConvertCurrency")
+            .WithSummary("Convertir divisas")
+            .WithDescription("Convierte un importe de una moneda a otra utilizando sus tasas respecto a la moneda base.")
+            .Produces<ConvertCurrencyResponseDto>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status404NotFound)
+            .Produces(StatusCodes.Status401Unauthorized);   
     }
+    
 }

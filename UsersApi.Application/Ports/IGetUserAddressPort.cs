@@ -6,5 +6,5 @@ public interface IGetUserAddressPort
 {
     Task<List<Address>> GetUserAddresses(int userId);
     
-    Task<Address> GetAddressById(int addressId);
+    Task<Address?> GetAddressById(int addressId);
 }

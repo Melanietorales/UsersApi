@@ -126,13 +126,16 @@ public static class DependencyInjection
         
         services.AddScoped<IGetCurrenciesUseCase, GetCurrenciesUseCaseImpl>();
         services.AddScoped<ICreateCurrencyUseCase, CreateCurrencyUseCaseImpl>();
+        services.AddScoped<IConvertCurrencyUseCase, ConvertCurrencyUseCaseImpl>();
         
         services.AddScoped<GetCurrenciesHandler>();
         services.AddScoped<CreateCurrencyHandler>();
+        services.AddScoped<ConvertCurrencyHandler>();
         
         services.AddScoped<CurrencyMapper>();
         
         services.AddScoped<IValidator<CreateCurrencyCommand>, CreateCurrencyCommandValidation>();
+        services.AddScoped<IValidator<ConvertCurrencyCommand>, ConvertCurrencyCommandValidation>();
 
         return services;
     }

@@ -39,7 +39,8 @@ public class CreateUserBulkUseCaseImpl : ICreateUserBulkUseCase
                 result.Failures.Add(new BulkCreateUserFailure
                 {
                     Email = user.Email,
-                    Reason =  validationResult.Errors.FirstOrDefault()?.ErrorMessage
+                    Reason = validationResult.Errors.FirstOrDefault()?.ErrorMessage
+                             ?? "Error de validación."
                 });
             }
         }

@@ -37,4 +37,13 @@ public class CurrencyRepositoryImpl : ICurrencyRepository
         await context.Currencies.AddAsync(currency);
         await context.SaveChangesAsync();
     }
+    public async Task<Currency?> GetCurrencyByCode(string code)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+
+        return await context.Currencies
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Code == code);
+    }
+    
 }
