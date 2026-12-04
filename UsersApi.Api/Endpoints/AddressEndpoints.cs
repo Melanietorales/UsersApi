@@ -60,7 +60,20 @@ public static class AddressEndpoints
             .Produces(StatusCodes.Status400BadRequest)
             .Produces(StatusCodes.Status404NotFound)
             .Produces(StatusCodes.Status401Unauthorized);
+        
+        addressGroup.MapDelete("/{id:int}", async (
+                int id,
+                DeleteAddressHandler handler) =>
+            {
+                await handler.HandleAsync(id);
+                return Results.NoContent();
+            })
+            .WithName("DeleteAddress")
+            .WithSummary("Eliminar dirección")
+            .WithDescription("Elimina una dirección por su ID.")
+            .Produces(StatusCodes.Status204NoContent)
+            .Produces(StatusCodes.Status404NotFound)
+            .Produces(StatusCodes.Status401Unauthorized);
     }
-    
     
 }

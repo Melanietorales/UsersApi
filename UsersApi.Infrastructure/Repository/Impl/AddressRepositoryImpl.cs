@@ -51,4 +51,13 @@ public class AddressRepositoryImpl : IAddressRepository
         context.Addresses.Update(address);
         await context.SaveChangesAsync();
     }
+    
+    public async Task DeleteAddress(Address address)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+
+        context.Addresses.Remove(address);
+
+        await context.SaveChangesAsync();
+    }
 }

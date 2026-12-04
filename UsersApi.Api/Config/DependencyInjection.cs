@@ -9,6 +9,7 @@ using UsersApi.Application.Addresses.Commands;
 using UsersApi.Application.Addresses.Queries;
 using UsersApi.Application.Ports;
 using UsersApi.Application.Services;
+using UsersApi.Application.UseCases;
 using UsersApi.Application.UseCases.Addresses;
 using UsersApi.Application.UseCases.Addresses.Impl;
 using UsersApi.Application.UseCases.Impl;
@@ -89,14 +90,17 @@ public static class DependencyInjection
         services.AddScoped<CreateUserAddressHandler>();
         services.AddScoped<GetUserAddressHandler>();
         services.AddScoped<UpdateAddressHandler>();
+        services.AddScoped<DeleteAddressHandler>();
 
         services.AddScoped<ICreateUserAddressUseCase, CreateUserAddressUseCaseImpl>();
         services.AddScoped<IGetUserAddressUseCase, GetUserAddressUseCaseImpl>();
         services.AddScoped<IUpdateUserAddressUseCase, UpdateUserAddressUseCaseImpl>();
+        services.AddScoped<IDeleteAddressUseCase, DeleteAddressUseCaseImpl>();
 
         services.AddScoped<ICreateUserAddressPort, CreateUserAddressAdapter>();
         services.AddScoped<IGetUserAddressPort, GetUserAddressAdapter>();
         services.AddScoped<IUpdateAddressPort, UpdateUserAddressAdapter>();
+        services.AddScoped<IDeleteAddressPort, DeleteAddressAdapter>();
         
         services.AddScoped<IAddressRepository, AddressRepositoryImpl>();
         
