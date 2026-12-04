@@ -50,6 +50,7 @@ docker compose down
 ```
 
 Agregué un volumen para conservar la base de datos SQLite entre ejecuciones.
+La base de datos SQLite (UsersApi.Api/usersapi.db) está incluida en el repositorio con datos de prueba para facilitar la ejecución y revisión del proyecto.
 
 ## Base de datos y migraciones
 
