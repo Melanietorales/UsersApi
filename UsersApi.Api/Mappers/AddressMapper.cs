@@ -36,4 +36,18 @@ public class AddressMapper
         };
     }
     
+    public UpdateAddressCommand UpdateAddressToCommand(
+        UpdateAddressRequestDto request,
+        int id)
+    {
+        return new UpdateAddressCommand
+        {
+            Id = id,
+            Street = request.Street,
+            City = request.City,
+            Country = request.Country,
+            ZipCode = request.ZipCode
+        };
+    }
+    
 }

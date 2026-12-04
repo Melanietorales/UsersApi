@@ -13,6 +13,7 @@ public static class AddressEndpoints
 
         group.AddEndpointFilter<ApikeyFilter>();
         
+        
         group.MapPost("/", async (int userId, CreateUserAddressRequestDto requestDto, CreateUserAddressHandler handler) =>
         {
             var result = await handler.HandleAsync(requestDto, userId);
@@ -38,5 +39,28 @@ public static class AddressEndpoints
             .Produces(StatusCodes.Status400BadRequest)
             .Produces(StatusCodes.Status404NotFound)
             .Produces(StatusCodes.Status401Unauthorized);
+        
+        var addressGroup = app.MapGroup("/addresses")
+            .WithTags("Addresses");
+
+        addressGroup.AddEndpointFilter<ApikeyFilter>();
+        
+        addressGroup.MapPut("/{id:int}", async (
+                int id,
+                UpdateAddressRequestDto requestDto,
+                UpdateAddressHandler handler) =>
+            {
+                await handler.HandleAsync(requestDto, id);
+                return Results.NoContent();
+            })
+            .WithName("UpdateAddress")
+            .WithSummary("Modificar dirección")
+            .WithDescription("Actualiza una dirección por su ID.")
+            .Produces(StatusCodes.Status204NoContent)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status404NotFound)
+            .Produces(StatusCodes.Status401Unauthorized);
     }
+    
+    
 }
