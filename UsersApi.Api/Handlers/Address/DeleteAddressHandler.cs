@@ -1,4 +1,4 @@
-using UsersApi.Application.UseCases;
+using UsersApi.Application.UseCases.Addresses;
 
 namespace UsersApi.Api.Handlers.Address;
 

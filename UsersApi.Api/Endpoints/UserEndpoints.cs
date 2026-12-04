@@ -1,7 +1,7 @@
 using UsersApi.Api.DTOs.Requests.Users;
 using UsersApi.Api.Filters;
-using UsersApi.Api.Handlers;
 using UsersApi.Api.Handlers.User;
+using UsersApi.Api.Handlers.Users;
 
 namespace UsersApi.Api.Endpoints;
 
@@ -74,7 +74,7 @@ public static class UserEndpoints
         .WithName("DeleteUser")
         .WithSummary("Eliminar un usuario")
         .WithDescription("Elimina un usuario por su id.")
-        .Produces(StatusCodes.Status200OK)
+        .Produces(StatusCodes.Status204NoContent)
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status401Unauthorized);
 

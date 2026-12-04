@@ -18,8 +18,4 @@
       <Compile Remove="Users\Commands\CreateUserBulkItemCommand.cs" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Addresses\Queries\" />
-    </ItemGroup>
-
 </Project>

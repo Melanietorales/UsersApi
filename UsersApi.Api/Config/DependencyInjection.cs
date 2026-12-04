@@ -1,17 +1,20 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using UsersApi.Api.Filters;
-using UsersApi.Api.Handlers;
 using UsersApi.Api.Handlers.Address;
+using UsersApi.Api.Handlers.Currencies;
 using UsersApi.Api.Handlers.User;
+using UsersApi.Api.Handlers.Users;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.Addresses.Commands;
 using UsersApi.Application.Addresses.Queries;
+using UsersApi.Application.Currencies.Commands;
 using UsersApi.Application.Ports;
 using UsersApi.Application.Services;
-using UsersApi.Application.UseCases;
 using UsersApi.Application.UseCases.Addresses;
 using UsersApi.Application.UseCases.Addresses.Impl;
+using UsersApi.Application.UseCases.Currencies;
+using UsersApi.Application.UseCases.Currencies.Impl;
 using UsersApi.Application.UseCases.Impl;
 using UsersApi.Application.UseCases.Users;
 using UsersApi.Application.UseCases.Users.Impl;
@@ -59,7 +62,7 @@ public static class DependencyInjection
         services.AddScoped<IUpdateUserPort, UpdateUserAdapter>();
         services.AddScoped<IDeleteUserPort, DeleteUserAdapter>();
 
-        services.AddScoped<ICreateUserUseCase, CreateCreateUserUseCaseImpl>();
+        services.AddScoped<ICreateUserUseCase, CreateUserUseCaseImpl>();
         services.AddScoped<IListUserUseCase, ListUserUseCaseImpl>();
         services.AddScoped<IGetUserByIdUseCase, GetUserByIdUseCaseImpl>();
         services.AddScoped<IUpdateUserUseCase, UpdateUserUseCaseImpl>();
@@ -108,6 +111,31 @@ public static class DependencyInjection
         services.AddScoped<IValidator<UpdateAddressCommand>, UpdateAddressCommandValidation>();
         
         services.AddScoped<AddressMapper>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddCurrenciesModule(
+        this IServiceCollection services)
+    {
+        services.AddScoped<ICurrencyRepository, CurrencyRepositoryImpl>();
+
+        services.AddScoped<IGetCurrenciesPort, GetCurrenciesAdapter>();
+        services.AddScoped<ICreateCurrencyPort, CreateCurrencyAdapter>();
+        services.AddScoped<ICurrencyExistsPort, CurrencyExistsAdapter>();
+        
+        services.AddScoped<IGetCurrenciesUseCase, GetCurrenciesUseCaseImpl>();
+        services.AddScoped<ICreateCurrencyUseCase, CreateCurrencyUseCaseImpl>();
+        services.AddScoped<IConvertCurrencyUseCase, ConvertCurrencyUseCaseImpl>();
+        
+        services.AddScoped<GetCurrenciesHandler>();
+        services.AddScoped<CreateCurrencyHandler>();
+        services.AddScoped<ConvertCurrencyHandler>();
+        
+        services.AddScoped<CurrencyMapper>();
+        
+        services.AddScoped<IValidator<CreateCurrencyCommand>, CreateCurrencyCommandValidation>();
+        services.AddScoped<IValidator<ConvertCurrencyCommand>, ConvertCurrencyCommandValidation>();
 
         return services;
     }

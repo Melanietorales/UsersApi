@@ -4,12 +4,12 @@ using UsersApi.Application.Users.Commands;
 
 namespace UsersApi.Application.UseCases.Users.Impl;
 
-public class CreateCreateUserUseCaseImpl : ICreateUserUseCase
+public class CreateUserUseCaseImpl : ICreateUserUseCase
 {
     private readonly UserCreator _userCreator;
     private readonly IValidator<CreateUserCommand> _validator;
 
-    public CreateCreateUserUseCaseImpl(UserCreator userCreator,  IValidator<CreateUserCommand> validator)
+    public CreateUserUseCaseImpl(UserCreator userCreator,  IValidator<CreateUserCommand> validator)
     {
         _userCreator = userCreator;
         _validator = validator;

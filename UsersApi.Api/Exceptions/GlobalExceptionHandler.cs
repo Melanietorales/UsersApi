@@ -20,6 +20,8 @@ public sealed class GlobalExceptionHandler(
             ValidationException => (400, "Error de validacion."),
             UserNotFoundException => (404, "Usuario no encontrado."),
             AddressNotFoundException => (404, "Direccion no encontrada."),
+            CurrencyAlreadyExistsException => (409, "Currency already exists."),
+            CurrencyNotFoundException  => (404, "Currency no encontrado."),
             _ => (500, "Error interno del servidor.")
         };
 

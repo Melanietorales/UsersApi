@@ -2,7 +2,7 @@ using UsersApi.Api.DTOs.Requests.Users;
 using UsersApi.Api.Mappers;
 using UsersApi.Application.UseCases.Users;
 
-namespace UsersApi.Api.Handlers;
+namespace UsersApi.Api.Handlers.User;
 
 public class CreateUserHandler
 {

@@ -1,4 +1,4 @@
-namespace UsersApi.Application.UseCases;
+namespace UsersApi.Application.UseCases.Addresses;
 
 public interface IDeleteAddressUseCase
 {

@@ -13,7 +13,7 @@ public class AppDbContext : DbContext
 
     public DbSet<Address> Addresses { get; set; }
 
-   // public DbSet<Currency> Currencies { get; set; }
+    public DbSet<Currency> Currencies { get; set; }
    protected override void OnModelCreating(ModelBuilder modelBuilder)
    {
        base.OnModelCreating(modelBuilder);
