@@ -15,8 +15,8 @@ public static class AddressEndpoints
         
         group.MapPost("/", async (int userId, CreateUserAddressRequestDto requestDto, CreateUserAddressHandler handler) =>
         {
-            var users = await handler.HandleAsync(requestDto, userId);
-            return Results.Created($"/users/{userId}/addresses", users);
+            var result = await handler.HandleAsync(requestDto, userId);
+            return Results.Created($"/users/{userId}/addresses", result);
         })
         .WithName("CreateUserAddress")
         .WithSummary("Crear direccion para el usuario")
@@ -25,5 +25,18 @@ public static class AddressEndpoints
         .Produces(StatusCodes.Status400BadRequest)
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status401Unauthorized);
+        
+        group.MapGet("/", async (int userId, GetUserAddressHandler handler) =>
+            {
+                var result = await handler.HandleAsync(userId);
+                return Results.Ok(result);
+            })
+            .WithName("GetUserAddresses")
+            .WithSummary("Lista de direcciones del usuario")
+            .WithDescription("lista direcciones del usuario por su id.")
+            .Produces(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status404NotFound)
+            .Produces(StatusCodes.Status401Unauthorized);
     }
 }

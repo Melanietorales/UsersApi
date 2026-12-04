@@ -26,4 +26,14 @@ public class AddressRepositoryImpl : IAddressRepository
 
         return address.Id;
     }
+
+    public async Task<List<Address>> GetUserAddresses(int userId)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+
+        return await context.Addresses
+            .AsNoTracking()
+            .Where(a => a.UserId == userId)
+            .ToListAsync();
+    }
 }

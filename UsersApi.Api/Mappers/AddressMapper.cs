@@ -1,5 +1,7 @@
 using UsersApi.Api.DTOs.Requests.Addresses;
+using UsersApi.Api.DTOs.Response;
 using UsersApi.Application.Addresses.Commands;
+using UsersApi.Domain.Entities;
 
 namespace UsersApi.Api.Mappers;
 
@@ -17,4 +19,21 @@ public class AddressMapper
             Country = request.Country
         };
     }
+    
+    public UserAddressesDto ToUserAddressesDto(List<Address> addresses)
+    {
+        return new UserAddressesDto
+        {
+            Addresses = addresses.Select(address => new AddressDto
+            {
+                Id = address.Id,
+                UserId = address.UserId,
+                Street = address.Street,
+                City = address.City,
+                Country = address.Country,
+                ZipCode = address.ZipCode
+            }).ToList()
+        };
+    }
+    
 }
