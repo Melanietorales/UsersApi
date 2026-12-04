@@ -18,15 +18,31 @@ public class CreateUserBulkUseCaseImpl : ICreateUserBulkUseCase
         _validator = validator;
     }
 
-    public async Task<BulkCreateUsersResult> CreateUsersBulk(CreateUserBulkCommand command)
+    
+    public async Task<BulkCreateUsersResult> CreateUsersBulk(
+        CreateUserBulkCommand command)
     {
-        var validUsers = new List<CreateUserCommand>();
         var result = new BulkCreateUsersResult
         {
             Total = command.Users.Count
         };
 
-        foreach (var user in command.Users)
+        var validUsers = await ValidateUsersAsync(command.Users, result);
+
+        var failures = await CreateUsersAsync(validUsers);
+
+        UpdateResult(result, validUsers.Count, failures);
+
+        return result;
+    }
+    
+    private async Task<List<CreateUserCommand>> ValidateUsersAsync(
+        List<CreateUserCommand> users,
+        BulkCreateUsersResult result)
+    {
+        var validUsers = new List<CreateUserCommand>();
+
+        foreach (var user in users)
         {
             var validationResult = await _validator.ValidateAsync(user);
 
@@ -45,31 +61,47 @@ public class CreateUserBulkUseCaseImpl : ICreateUserBulkUseCase
             }
         }
 
+        return validUsers;
+    }
+    
+    private async Task<ConcurrentBag<BulkCreateUserFailure>> CreateUsersAsync(
+        List<CreateUserCommand> users)
+    {
         var failures = new ConcurrentBag<BulkCreateUserFailure>();
 
-        var tasks = validUsers.Select(async user =>
-        {
-            try
-            {
-                await _userCreator.CreateAsync(user);
-            }
-            catch (Exception e)
-            {
-                failures.Add(new BulkCreateUserFailure
-                {
-                    Email = user.Email,
-                    Reason = e.Message
-                });
-            }
-        });
+        var tasks = users.Select(user => CreateUserAsync(user, failures));
 
         await Task.WhenAll(tasks);
 
-        result.Successful = validUsers.Count - failures.Count;
+        return failures;
+    }
+    
+    private async Task CreateUserAsync(
+        CreateUserCommand user,
+        ConcurrentBag<BulkCreateUserFailure> failures)
+    {
+        try
+        {
+            await _userCreator.CreateAsync(user);
+        }
+        catch (Exception e)
+        {
+            failures.Add(new BulkCreateUserFailure
+            {
+                Email = user.Email,
+                Reason = e.Message
+            });
+        }
+    }
+    
+    private void UpdateResult(
+        BulkCreateUsersResult result,
+        int validUsersCount,
+        ConcurrentBag<BulkCreateUserFailure> failures)
+    {
+        result.Successful = validUsersCount - failures.Count;
         result.Failures.AddRange(failures);
         result.Failed = result.Failures.Count;
-
-        return result;
     }
     
 }
