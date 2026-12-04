@@ -1,9 +1,9 @@
 using UsersApi.Api.DTOs.Requests.Users;
 using UsersApi.Api.Mappers;
-using UsersApi.Application.UseCases;
+using UsersApi.Application.UseCases.Users;
 using UsersApi.Domain.Entities;
 
-namespace UsersApi.Api.Handlers;
+namespace UsersApi.Api.Handlers.User;
 
 public class CreateUserBulkHandler
 {

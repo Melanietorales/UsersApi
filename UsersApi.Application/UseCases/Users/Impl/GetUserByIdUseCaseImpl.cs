@@ -2,9 +2,8 @@ using UsersApi.Application.Exceptions;
 using UsersApi.Application.Ports;
 using UsersApi.Application.Users.Queries;
 using UsersApi.Domain.Entities;
-using UsersApi.Domain.UseCases;
 
-namespace UsersApi.Application.UseCasesImpl;
+namespace UsersApi.Application.UseCases.Users.Impl;
 
 public class GetUserByIdUseCaseImpl : IGetUserByIdUseCase
 {

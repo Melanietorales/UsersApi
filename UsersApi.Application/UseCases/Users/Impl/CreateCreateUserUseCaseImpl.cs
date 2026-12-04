@@ -1,11 +1,8 @@
 using FluentValidation;
-using UsersApi.Application.Ports;
 using UsersApi.Application.Services;
 using UsersApi.Application.Users.Commands;
-using UsersApi.Domain.Entities;
-using UsersApi.Domain.UseCases;
 
-namespace UsersApi.Application.UseCasesImpl;
+namespace UsersApi.Application.UseCases.Users.Impl;
 
 public class CreateCreateUserUseCaseImpl : ICreateUserUseCase
 {

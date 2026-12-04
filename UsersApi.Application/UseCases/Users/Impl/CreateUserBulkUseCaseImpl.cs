@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using FluentValidation;
 using UsersApi.Application.Services;
+using UsersApi.Application.UseCases.Users;
 using UsersApi.Application.Users.Commands;
 using UsersApi.Domain.Entities;
-using UsersApi.Domain.UseCases;
 
 namespace UsersApi.Application.UseCases.Impl;
 

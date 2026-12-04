@@ -1,6 +1,6 @@
 using UsersApi.Application.Users.Commands;
 
-namespace UsersApi.Domain.UseCases;
+namespace UsersApi.Application.UseCases.Users;
 
 public interface ICreateUserUseCase
 {

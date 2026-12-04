@@ -1,0 +1,29 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using UsersApi.Domain.Entities;
+using UsersApi.Infrastructure.Persistence;
+
+namespace UsersApi.Infrastructure.Repository.Impl;
+
+public class AddressRepositoryImpl : IAddressRepository
+{
+    private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
+    private readonly ILogger<AddressRepositoryImpl> _logger;
+
+    public AddressRepositoryImpl(IDbContextFactory<AppDbContext> dbContextFactory, ILogger<AddressRepositoryImpl> logger)
+    {
+        _dbContextFactory = dbContextFactory;
+        _logger = logger;
+        
+    }
+    
+    public async Task<int> CreateUserAddress(Address address)
+    {
+        await using var context = await _dbContextFactory.CreateDbContextAsync();
+
+        await context.Addresses.AddAsync(address);
+        await context.SaveChangesAsync();
+
+        return address.Id;
+    }
+}

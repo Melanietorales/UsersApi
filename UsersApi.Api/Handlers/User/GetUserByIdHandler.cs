@@ -1,10 +1,10 @@
 using FluentValidation;
 using UsersApi.Api.DTOs.Response;
 using UsersApi.Api.Mappers;
+using UsersApi.Application.UseCases.Users;
 using UsersApi.Application.Users.Queries;
-using UsersApi.Domain.UseCases;
 
-namespace UsersApi.Api.Handlers;
+namespace UsersApi.Api.Handlers.User;
 
 public class GetUserByIdHandler
 {
