@@ -5,4 +5,6 @@ namespace UsersApi.Infrastructure.Repository;
 public interface IAddressRepository
 {
     Task<int> CreateUserAddress(Address address);
+    
+    Task<List<Address>> GetUserAddresses(int userId);
 }

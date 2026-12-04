@@ -87,10 +87,13 @@ public static class DependencyInjection
     {
         
         services.AddScoped<CreateUserAddressHandler>();
+        services.AddScoped<GetUserAddressHandler>();
 
         services.AddScoped<ICreateUserAddressUseCase, CreateUserAddressUseCaseImpl>();
+        services.AddScoped<IGetUserAddressUseCase, GetUserAddressUseCaseImpl>();
 
         services.AddScoped<ICreateUserAddressPort, CreateUserAddressAdapter>();
+        services.AddScoped<IGetUserAddressPort, GetUserAddressAdapter>();
         
         services.AddScoped<IAddressRepository, AddressRepositoryImpl>();
         
